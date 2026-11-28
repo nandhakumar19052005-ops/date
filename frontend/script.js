@@ -53,6 +53,12 @@
     }
   }
 
+  if (state.confirmed) {
+    state.confirmed = false;
+    delete state.localOnlyConfirmation;
+    saveSelection();
+  }
+
   function showToast(message) {
     const toast = document.getElementById("toast");
     toast.textContent = message;
@@ -466,5 +472,4 @@
   document.addEventListener("visibilitychange", () => {
     if (!document.hidden) updateCountdown();
   });
-  if (state.confirmed) setPage(6);
 })();
