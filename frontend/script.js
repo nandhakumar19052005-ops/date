@@ -66,9 +66,10 @@
       page.hidden = !active;
       page.classList.toggle("active", active);
     });
-    document.getElementById("step-indicator").innerHTML = `${String(number).padStart(2, "0")} <span>—</span> 05`;
+    document.getElementById("step-indicator").innerHTML = `${String(number).padStart(2, "0")} <span>—</span> ${String(pages.length).padStart(2, "0")}`;
     window.scrollTo({ top: 0, behavior: "smooth" });
     if (number === 5) renderSummary();
+    if (number === 6) renderThankYou();
     if (number === 4) sprinkleFlowers();
   }
 
@@ -177,8 +178,8 @@
     if (state.confirmed) {
       message.className = "confirmation-message";
       if (isStaticPreview) {
-        message.textContent = "This GitHub Pages preview cannot save a server booking or send notifications. No confirmation was sent.";
-        document.getElementById("confirm-button").hidden = false;
+        message.textContent = "Your yes is noted! 💕";
+        document.getElementById("confirm-button").hidden = true;
         return;
       }
       const channels = state.notificationChannels || {};
@@ -197,6 +198,12 @@
     document.getElementById("confirm-button").hidden = false;
     message.textContent = "";
     message.className = "confirmation-message";
+  }
+
+  function renderThankYou() {
+    document.getElementById("thank-you-date").textContent = state.date ? formatDate(state.date) : "Our special day";
+    document.getElementById("thank-you-time").textContent = state.timeLabel || "Whenever you're free";
+    document.getElementById("thank-you-food").textContent = state.food || "Something yummy";
   }
 
   function createSubmissionId() {
@@ -220,8 +227,12 @@
     const button = document.getElementById("confirm-button");
     const message = document.getElementById("confirmation-message");
     if (isStaticPreview) {
-      message.className = "confirmation-message pending";
-      message.textContent = "This GitHub Pages preview has no backend connected. Your date was not confirmed, and no Telegram or email notification was sent.";
+      state.confirmed = true;
+      state.localOnlyConfirmation = true;
+      saveSelection();
+      renderSummary();
+      confettiBurst();
+      transitionTo(6, true);
       return;
     }
     button.disabled = true;
@@ -250,7 +261,7 @@
       state.bookingId = result.booking.id;
       saveSelection();
       renderSummary();
-      confettiBurst();
+      transitionTo(6, true);
     } catch (error) {
       button.disabled = false;
       button.innerHTML = 'YES, CONFIRM OUR DATE <span aria-hidden="true">❤️</span>';
@@ -306,9 +317,6 @@
   });
   const girlfriendEmailInput = document.getElementById("girlfriend-email");
   girlfriendEmailInput.value = state.girlfriendEmail || "";
-  if (isStaticPreview) {
-    document.getElementById("pages-preview-note").hidden = false;
-  }
   girlfriendEmailInput.addEventListener("input", (event) => {
     state.girlfriendEmail = event.currentTarget.value.trim();
     saveSelection();
@@ -401,6 +409,11 @@
   });
   document.getElementById("confirm-button").addEventListener("click", confirmDate);
   document.getElementById("restart-button").addEventListener("click", () => {
+    localStorage.removeItem(storageKey);
+    localStorage.removeItem(submissionKey);
+    window.location.reload();
+  });
+  document.getElementById("thank-you-restart-button").addEventListener("click", () => {
     localStorage.removeItem(storageKey);
     localStorage.removeItem(submissionKey);
     window.location.reload();

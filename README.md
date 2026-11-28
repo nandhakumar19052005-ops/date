@@ -1,6 +1,6 @@
 # A little date for us ♡
 
-A responsive five-step date invitation with a private admin dashboard, a JSON-backed booking API, Telegram notifications for the host, and an optional confirmation email for the guest. For local development, Express serves both frontend and API. GitHub Pages can host a static invitation preview; a separate HTTPS Node host is needed for saved bookings, admin access, and notifications.
+A responsive date invitation with a private admin dashboard, a JSON-backed booking API, Telegram notifications for the host, and an optional confirmation email for the guest. For local development, Express serves both frontend and API. GitHub Pages hosts the public invitation; a separate HTTPS Node host is needed for server-saved bookings, admin access, and notifications.
 
 ## What is included
 
@@ -8,7 +8,7 @@ A responsive five-step date invitation with a private admin dashboard, a JSON-ba
 - Date/time and food selection saved in browser local storage.
 - Server-validated final confirmation, saved to `backend/data/bookings.json`.
 - The host's Telegram notification and the guest's optional confirmation email are sent only after the final confirmation. Each channel has its own delivery status; retries skip channels that already succeeded.
-- The GitHub Pages build contains only the invitation frontend. Without a deployed Node backend, it cannot save confirmations or send notifications; the page says so rather than showing a false success.
+- The GitHub Pages build contains only the invitation frontend. Without a deployed Node backend, final confirmation is saved only in the visitor's browser and displays a thank-you page; no server booking or notification is sent.
 - Password-protected admin dashboard at `/admin`, with confirmation details, notification delivery status, retry, delete, and logout actions.
 - Short-lived, signed, HTTP-only admin cookie; login and confirmation rate limits; secure headers; and a same-origin guard on admin changes.
 - Optional Web Audio-generated background melody. It only plays after the music button is pressed; it does not require an audio download.
@@ -100,13 +100,13 @@ After **YES, CONFIRM OUR DATE**, the server tries both deliveries independently:
 
 ### GitHub Pages preview
 
-The static invitation preview is deployed from this repository by `.github/workflows/pages.yml`.
+The invitation is deployed from this repository by `.github/workflows/pages.yml`.
 
 1. In GitHub, open **Settings → Pages** for this repository and select **GitHub Actions** as the build/deployment source.
 2. Push the workflow to `main` (already included), then open the **Actions** tab and wait for **Deploy romantic date to GitHub Pages** to finish.
 3. GitHub Pages publishes the invitation at `https://nandhakumar19052005-ops.github.io/date/` once repository Pages are enabled.
 
-The Pages preview can animate and save selections in the visitor's browser, but its final confirmation explains that it cannot save a server booking or send Telegram/email. To enable those features, also deploy the Node backend as an HTTPS web service (for example, Render): set `npm install` and `npm start`, configure the secret backend variables described above, use persistent storage for the JSON database, and set `FRONTEND_ORIGINS=https://nandhakumar19052005-ops.github.io`. Then set `API_BASE_URL` in the GitHub Pages build to that backend's HTTPS base URL. Never upload `backend/.env`.
+The Pages build animates the full invitation and shows the thank-you screen; selections and the local confirmation stay in the visitor's browser. It does not create a server booking or send Telegram/email. To enable those features, also deploy the Node backend as an HTTPS web service (for example, Render): set `npm install` and `npm start`, configure the secret backend variables described above, use persistent storage for the JSON database, and set `FRONTEND_ORIGINS=https://nandhakumar19052005-ops.github.io`. Then set `API_BASE_URL` in the GitHub Pages build to that backend's HTTPS base URL. Never upload `backend/.env`.
 
 For development, the default empty API base keeps the frontend and Express API on the same origin at `http://localhost:3000`.
 
