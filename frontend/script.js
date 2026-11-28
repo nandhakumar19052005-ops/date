@@ -183,6 +183,7 @@
     document.getElementById("summary-location").textContent = state.location || "To be decided";
     document.getElementById("summary-time").textContent = state.timeLabel || "Choose a time";
     document.getElementById("summary-food").textContent = state.food || "Choose a favourite";
+    updateCountdown();
     document.getElementById("summary-status").textContent = state.confirmed ? "CONFIRMED ❤️" : "Waiting for your confirmation";
     document.getElementById("summary-status").className = state.confirmed ? "status-confirmed" : "status-pending";
     const message = document.getElementById("confirmation-message");
@@ -214,6 +215,7 @@
     document.getElementById("thank-you-location").textContent = state.location || "We'll decide together";
     document.getElementById("thank-you-time").textContent = state.timeLabel || "Whenever you're free";
     document.getElementById("thank-you-food").textContent = state.food || "Something yummy";
+    document.getElementById("thank-you-status").textContent = state.confirmed ? "CONFIRMED ❤️" : "Waiting for confirmation";
     updateCountdown();
   }
 
