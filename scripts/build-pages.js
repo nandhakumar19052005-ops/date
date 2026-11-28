@@ -8,9 +8,7 @@ const publicFiles = ["index.html", "style.css", "script.js"];
 
 function getApiBaseUrl() {
   const value = process.env.API_BASE_URL;
-  if (!value) {
-    throw new Error("Set API_BASE_URL to the deployed HTTPS backend URL before building the frontend.");
-  }
+  if (!value) return "";
   const parsed = new URL(value);
   if (parsed.protocol !== "https:" && parsed.hostname !== "localhost") {
     throw new Error("API_BASE_URL must use HTTPS outside local development.");
@@ -31,7 +29,7 @@ async function buildPagesSite() {
     `window.ROMANTIC_DATE_API_BASE = ${JSON.stringify(apiBaseUrl)};\n`,
     { encoding: "utf8" },
   );
-  console.log(`Cloudflare Pages frontend built at ${outputDirectory}`);
+  console.log(`GitHub Pages frontend built at ${outputDirectory}`);
 }
 
 buildPagesSite().catch((error) => {

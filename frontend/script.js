@@ -5,6 +5,7 @@
   const submissionKey = "romantic-date.submission-id";
   const foodChoices = ["Pizza", "Sushi", "Burgers", "Pasta", "Tacos", "Starbucks"];
   const apiBaseUrl = String(window.ROMANTIC_DATE_API_BASE || "").replace(/\/+$/, "");
+  const isStaticPreview = window.location.hostname.endsWith(".github.io") && !apiBaseUrl;
   const state = readSelection();
   const pages = Array.from(document.querySelectorAll(".page"));
   const arena = document.getElementById("button-arena");
@@ -175,6 +176,11 @@
     const message = document.getElementById("confirmation-message");
     if (state.confirmed) {
       message.className = "confirmation-message";
+      if (isStaticPreview) {
+        message.textContent = "This GitHub Pages preview cannot save a server booking or send notifications. No confirmation was sent.";
+        document.getElementById("confirm-button").hidden = false;
+        return;
+      }
       const channels = state.notificationChannels || {};
       const deliveryMessages = [];
       if (channels.telegram === "sent") deliveryMessages.push("My Telegram notification was delivered.");
@@ -213,6 +219,11 @@
   async function confirmDate() {
     const button = document.getElementById("confirm-button");
     const message = document.getElementById("confirmation-message");
+    if (isStaticPreview) {
+      message.className = "confirmation-message pending";
+      message.textContent = "This GitHub Pages preview has no backend connected. Your date was not confirmed, and no Telegram or email notification was sent.";
+      return;
+    }
     button.disabled = true;
     button.innerHTML = '<span class="spinner-border spinner-border-sm" aria-hidden="true"></span> Saving our date...';
     message.className = "confirmation-message pending";
@@ -295,6 +306,9 @@
   });
   const girlfriendEmailInput = document.getElementById("girlfriend-email");
   girlfriendEmailInput.value = state.girlfriendEmail || "";
+  if (isStaticPreview) {
+    document.getElementById("pages-preview-note").hidden = false;
+  }
   girlfriendEmailInput.addEventListener("input", (event) => {
     state.girlfriendEmail = event.currentTarget.value.trim();
     saveSelection();

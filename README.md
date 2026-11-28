@@ -1,6 +1,6 @@
 # A little date for us ♡
 
-A responsive five-step date invitation with a private admin dashboard, a JSON-backed booking API, Telegram notifications for the host, and an optional confirmation email for the guest. For local development, Express serves both frontend and API. For public deployment, Cloudflare Pages hosts the frontend and a separate HTTPS Node host runs the backend.
+A responsive five-step date invitation with a private admin dashboard, a JSON-backed booking API, Telegram notifications for the host, and an optional confirmation email for the guest. For local development, Express serves both frontend and API. GitHub Pages can host a static invitation preview; a separate HTTPS Node host is needed for saved bookings, admin access, and notifications.
 
 ## What is included
 
@@ -8,7 +8,7 @@ A responsive five-step date invitation with a private admin dashboard, a JSON-ba
 - Date/time and food selection saved in browser local storage.
 - Server-validated final confirmation, saved to `backend/data/bookings.json`.
 - The host's Telegram notification and the guest's optional confirmation email are sent only after the final confirmation. Each channel has its own delivery status; retries skip channels that already succeeded.
-- The Cloudflare Pages build contains only the invitation frontend; it connects to the separately hosted API using a public backend URL configured at build time.
+- The GitHub Pages build contains only the invitation frontend. Without a deployed Node backend, it cannot save confirmations or send notifications; the page says so rather than showing a false success.
 - Password-protected admin dashboard at `/admin`, with confirmation details, notification delivery status, retry, delete, and logout actions.
 - Short-lived, signed, HTTP-only admin cookie; login and confirmation rate limits; secure headers; and a same-origin guard on admin changes.
 - Optional Web Audio-generated background melody. It only plays after the music button is pressed; it does not require an audio download.
@@ -98,17 +98,17 @@ After **YES, CONFIRM OUR DATE**, the server tries both deliveries independently:
 
 ## Deploy online
 
-The deployment uses two services: Cloudflare Pages hosts the public invitation, and a Node web host (such as Render) runs the API, database writes, admin dashboard, Telegram, and email. Cloudflare Pages cannot run the Node backend itself.
+### GitHub Pages preview
 
-1. Create a **new repository named `romantic-date`** in your GitHub account. Keep the existing `bill-print` repository unchanged. Push this project to the new repository's `main` branch.
-2. Deploy the repository root as a Node web service. Use `npm install` as the build command and `npm start` as the start command.
-3. Configure these backend environment variables in the host's private settings: `ADMIN_USERNAME`, a strong `ADMIN_PASSWORD`, `SESSION_SECRET` (at least 32 random characters), `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`, `FRONTEND_ORIGINS=https://for-us-romantic-date.pages.dev`, `NODE_ENV=production`, and `TRUST_PROXY=1` when behind the host's HTTPS proxy. Add `EMAIL_HOST`, `EMAIL_PORT`, `EMAIL_SECURE`, `EMAIL_USER`, `EMAIL_PASSWORD`, and `EMAIL_FROM` if guest email is enabled. Never publish `backend/.env`.
-4. Attach persistent storage for `backend/data` and set `BOOKINGS_FILE` to a file on that mounted disk. The JSON file on an ephemeral disk can be lost when the service restarts or redeploys. The admin dashboard stays on the backend host at `/admin`, so its login cookie remains same-origin.
-5. After the backend is deployed, create a Cloudflare Pages project named `for-us-romantic-date` and connect it to the new GitHub repository. Set the production build command to `npm run build:pages`, the output directory to `dist/pages`, and `API_BASE_URL` to the backend's HTTPS base URL (for example, `https://your-service.onrender.com`). Set Node.js to version 20 for the Pages build.
-6. Cloudflare then publishes the invitation at `https://for-us-romantic-date.pages.dev/` (if that project name is available); the admin dashboard remains at `https://your-service.onrender.com/admin`. The Pages URL uses the project name, not your personal GitHub username.
-7. Test a real booking after configuring Telegram/SMTP. The booking stays in the backend database; notifications are delivered by the backend, never by Cloudflare Pages.
+The static invitation preview is deployed from this repository by `.github/workflows/pages.yml`.
 
-`npm run build:pages` builds the frontend artifact locally and requires `API_BASE_URL`. For development, the default empty API base keeps the frontend and Express API on the same origin at `http://localhost:3000`.
+1. In GitHub, open **Settings → Pages** for this repository and select **GitHub Actions** as the build/deployment source.
+2. Push the workflow to `main` (already included), then open the **Actions** tab and wait for **Deploy romantic date to GitHub Pages** to finish.
+3. GitHub Pages publishes the invitation at `https://nandhakumar19052005-ops.github.io/date/` once repository Pages are enabled.
+
+The Pages preview can animate and save selections in the visitor's browser, but its final confirmation explains that it cannot save a server booking or send Telegram/email. To enable those features, also deploy the Node backend as an HTTPS web service (for example, Render): set `npm install` and `npm start`, configure the secret backend variables described above, use persistent storage for the JSON database, and set `FRONTEND_ORIGINS=https://nandhakumar19052005-ops.github.io`. Then set `API_BASE_URL` in the GitHub Pages build to that backend's HTTPS base URL. Never upload `backend/.env`.
+
+For development, the default empty API base keeps the frontend and Express API on the same origin at `http://localhost:3000`.
 
 ## API overview
 
