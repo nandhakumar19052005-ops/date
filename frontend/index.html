@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#fff7f2">
+    <meta name="description" content="A little date invitation made with love.">
+    <title>A little date for us ♡</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="./style.css" rel="stylesheet">
+    <script defer src="./api-config.js"></script>
+    <script defer src="./script.js"></script>
+  </head>
+  <body>
+    <div class="ambient ambient-one" aria-hidden="true"></div>
+    <div class="ambient ambient-two" aria-hidden="true"></div>
+    <div id="particle-layer" class="particle-layer" aria-hidden="true"></div>
+    <div class="flower flower-left" aria-hidden="true">✿</div>
+    <div class="flower flower-right" aria-hidden="true">✿</div>
+
+    <header class="topbar">
+      <a class="brand-mark" href="./" aria-label="Start over">for us <span>♡</span></a>
+      <div class="topbar-actions">
+        <button id="music-toggle" class="music-toggle" type="button" aria-pressed="false" aria-label="Play romantic background music">
+          <i class="bi bi-music-note-beamed" aria-hidden="true"></i><span>Our little soundtrack</span>
+        </button>
+        <div id="step-indicator" class="step-indicator" aria-label="Invitation progress">01 <span>—</span> 05</div>
+      </div>
+    </header>
+
+    <main class="main-shell">
+      <section id="page-1" class="page active" aria-labelledby="invitation-title">
+        <div class="eyebrow"><span class="eyebrow-line"></span> A tiny question, a very big feeling <span class="eyebrow-line"></span></div>
+        <div class="puppy-scene" aria-label="A little puppy holding a heart">
+          <span class="sparkle sparkle-one">✦</span><span class="sparkle sparkle-two">✧</span>
+          <svg class="puppy" viewBox="0 0 220 190" role="img" aria-label="A cute little puppy">
+            <ellipse cx="110" cy="169" rx="61" ry="9" fill="#eadbd1"/>
+            <path class="puppy-tail" d="M157 111c26-3 29-20 18-25-10-4-15 6-7 11" fill="none" stroke="#9e655b" stroke-width="12" stroke-linecap="round"/>
+            <ellipse cx="111" cy="132" rx="57" ry="39" fill="#d99a78"/>
+            <ellipse cx="111" cy="140" rx="29" ry="26" fill="#f3d9bd"/>
+            <path d="M73 80c-12-27-36-17-33 10 2 17 14 29 32 30M148 80c12-27 36-17 33 10-2 17-14 29-32 30" fill="#95615a"/>
+            <ellipse cx="111" cy="92" rx="48" ry="42" fill="#d99a78"/>
+            <ellipse cx="94" cy="91" rx="4" ry="5" fill="#46332f"/><ellipse cx="128" cy="91" rx="4" ry="5" fill="#46332f"/>
+            <ellipse cx="111" cy="106" rx="17" ry="13" fill="#f4dfca"/>
+            <path d="M106 102q5-7 10 0-5 8-10 0" fill="#46332f"/>
+            <path d="M111 110q-5 6-10 1m10-1q5 6 10 1" fill="none" stroke="#694640" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="82" cy="107" r="7" fill="#e99a92" opacity=".8"/><circle cx="140" cy="107" r="7" fill="#e99a92" opacity=".8"/>
+            <path d="M85 155v9m51-9v9" stroke="#9e655b" stroke-width="8" stroke-linecap="round"/>
+            <path d="M111 119c-2-9-17-9-17 1 0 9 17 18 17 18s17-9 17-18c0-10-15-10-17-1z" fill="#d65d75"/>
+          </svg>
+          <span class="puppy-caption">your tiny, very nervous messenger</span>
+        </div>
+        <div class="invitation-card glass-card">
+          <p class="script-note">psst... I have a question</p>
+          <h1 id="invitation-title">Will you go on a<br><em>date with me?</em></h1>
+          <p class="intro-copy">A little adventure, something yummy, and my favourite person. What do you say?</p>
+          <label class="name-field" for="girlfriend-name">
+            <span>And what should I call you?</span>
+            <input id="girlfriend-name" maxlength="60" autocomplete="given-name" placeholder="Your lovely name..." aria-describedby="name-hint">
+          </label>
+          <label class="name-field" for="girlfriend-email">
+            <span>Want the date details emailed to you? (optional)</span>
+            <input id="girlfriend-email" type="email" maxlength="254" autocomplete="email" placeholder="Your email address">
+          </label>
+          <span id="name-hint" class="visually-hidden">This name will appear on your date summary.</span>
+          <div class="button-arena" id="button-arena">
+            <button id="yes-button" class="button-yes" type="button"><span>YES</span> <span aria-hidden="true">❤️</span></button>
+            <button id="no-button" class="button-no" type="button" aria-label="No, but you cannot catch this button">NO <span aria-hidden="true">🥺</span></button>
+          </div>
+          <p id="no-message" class="no-message" aria-live="polite">The "no" button seems a little shy...</p>
+        </div>
+        <p class="page-footnote">made with a silly amount of love <span>♡</span></p>
+      </section>
+
+      <section id="page-2" class="page" aria-labelledby="surprise-title" hidden>
+        <div class="eyebrow"><span class="eyebrow-line"></span> wait, let me process this <span class="eyebrow-line"></span></div>
+        <div class="reaction-art" aria-hidden="true"><span class="reaction-heart">💗</span><span class="reaction-puppy">🐶</span><span class="reaction-sparkle">✨</span></div>
+        <div class="surprise-card glass-card">
+          <p class="script-note">oh my goodness...</p>
+          <h1 id="surprise-title">WAIT! YOU ACTUALLY<br><em>SAID YES?? 🥹</em></h1>
+          <p class="surprise-subtitle">I was so ready for you to say no!</p>
+          <p class="intro-copy">My heart just did a tiny happy dance. This is going to be so lovely.</p>
+          <button id="continue-button" class="primary-button" type="button">Okay Okay! <span aria-hidden="true">→</span></button>
+        </div>
+      </section>
+
+      <section id="page-3" class="page" aria-labelledby="date-title" hidden>
+        <div class="eyebrow"><span class="eyebrow-line"></span> the fun planning part <span class="eyebrow-line"></span></div>
+        <div class="planner-card glass-card">
+          <p class="script-note">let's make it official-ish</p>
+          <h1 id="date-title">So... when are<br><em>you free?</em></h1>
+          <p class="intro-copy">Pick a day and a time that feels good for you. We can figure out the details together.</p>
+          <div class="date-field">
+            <label for="date-input"><i class="bi bi-calendar-heart" aria-hidden="true"></i> Our date</label>
+            <input id="date-input" type="date" required>
+          </div>
+          <fieldset class="time-field">
+            <legend><i class="bi bi-clock" aria-hidden="true"></i> What time of day?</legend>
+            <div class="time-grid">
+              <button class="time-option" type="button" data-time="Morning" aria-pressed="false"><span>🌤️</span> Morning</button>
+              <button class="time-option" type="button" data-time="Afternoon" aria-pressed="false"><span>☀️</span> Afternoon</button>
+              <button class="time-option" type="button" data-time="Evening" aria-pressed="false"><span>🌅</span> Evening</button>
+              <button class="time-option" type="button" data-time="Night" aria-pressed="false"><span>🌙</span> Night</button>
+            </div>
+          </fieldset>
+          <label class="custom-time-toggle" for="custom-time-checkbox"><input id="custom-time-checkbox" type="checkbox"> I have a specific time in mind</label>
+          <input id="custom-time-input" type="time" class="custom-time-input" aria-label="Choose a specific time" hidden>
+          <p id="date-error" class="form-message" role="alert"></p>
+          <button id="date-continue-button" class="primary-button" type="button">Save this date <span aria-hidden="true">♡</span></button>
+        </div>
+      </section>
+
+      <section id="page-4" class="page" aria-labelledby="food-title" hidden>
+        <div class="eyebrow"><span class="eyebrow-line"></span> essential date-planning question <span class="eyebrow-line"></span></div>
+        <div class="food-card glass-card">
+          <p class="script-note">the menu is yours</p>
+          <h1 id="food-title">What are we<br><em>feeling?</em></h1>
+          <p class="intro-copy">Pick your favourite food! (I reserve the right to steal one bite.)</p>
+          <div class="food-grid" role="group" aria-label="Choose your favourite food">
+            <button class="food-option" type="button" data-food="Pizza" aria-pressed="false"><span class="food-emoji">🍕</span><span>Pizza</span><i class="bi bi-check-circle-fill" aria-hidden="true"></i></button>
+            <button class="food-option" type="button" data-food="Sushi" aria-pressed="false"><span class="food-emoji">🍣</span><span>Sushi</span><i class="bi bi-check-circle-fill" aria-hidden="true"></i></button>
+            <button class="food-option" type="button" data-food="Burgers" aria-pressed="false"><span class="food-emoji">🍔</span><span>Burgers</span><i class="bi bi-check-circle-fill" aria-hidden="true"></i></button>
+            <button class="food-option" type="button" data-food="Pasta" aria-pressed="false"><span class="food-emoji">🍝</span><span>Pasta</span><i class="bi bi-check-circle-fill" aria-hidden="true"></i></button>
+            <button class="food-option" type="button" data-food="Tacos" aria-pressed="false"><span class="food-emoji">🌮</span><span>Tacos</span><i class="bi bi-check-circle-fill" aria-hidden="true"></i></button>
+            <button class="food-option" type="button" data-food="Starbucks" aria-pressed="false"><span class="food-emoji">☕</span><span>Starbucks</span><i class="bi bi-check-circle-fill" aria-hidden="true"></i></button>
+          </div>
+          <p id="food-error" class="form-message" role="alert"></p>
+          <button id="food-continue-button" class="primary-button" type="button">That's My Choice <span aria-hidden="true">❤️</span></button>
+        </div>
+      </section>
+
+      <section id="page-5" class="page" aria-labelledby="final-title" hidden>
+        <div class="eyebrow"><span class="eyebrow-line"></span> this is really happening <span class="eyebrow-line"></span></div>
+        <div class="final-card glass-card">
+          <div class="final-art" aria-hidden="true"><span class="final-flower">🌷</span><span class="final-car">🚗<span>💨</span></span><span class="final-flower">🌼</span></div>
+          <p class="script-note">clear your calendar, cutie</p>
+          <h1 id="final-title">Glad you didn't say no.<br><em>Be ready, I'm coming to get you! ❤️</em></h1>
+          <p class="intro-copy">I made this little website just for you. Hope you like it!</p>
+          <div class="summary-card">
+            <div class="summary-heading"><span>💕</span><h2>Date Invitation Summary</h2></div>
+            <dl class="summary-list">
+              <div><dt>Girlfriend</dt><dd id="summary-name">—</dd></div>
+              <div><dt>Email</dt><dd id="summary-email">Not provided</dd></div>
+              <div><dt>Date</dt><dd id="summary-date">—</dd></div>
+              <div><dt>Time</dt><dd id="summary-time">—</dd></div>
+              <div><dt>Food</dt><dd id="summary-food">—</dd></div>
+              <div><dt>Status</dt><dd id="summary-status" class="status-pending">Waiting for your confirmation</dd></div>
+            </dl>
+          </div>
+          <p id="confirmation-message" class="confirmation-message" role="status" aria-live="polite"></p>
+          <button id="confirm-button" class="primary-button confirm-button" type="button">YES, CONFIRM OUR DATE <span aria-hidden="true">❤️</span></button>
+          <button id="restart-button" class="restart-button" type="button"><i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i> Start our little adventure again</button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer"><span>somewhere between a plan and a love letter</span> <span aria-hidden="true">♡</span></footer>
+    <div id="toast" class="toast-message" role="status" aria-live="polite"></div>
+    <div id="transition-wash" class="transition-wash" aria-hidden="true"></div>
+  </body>
+</html>

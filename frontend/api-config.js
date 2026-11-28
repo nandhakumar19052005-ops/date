@@ -1,0 +1,1 @@
+window.ROMANTIC_DATE_API_BASE = "";
