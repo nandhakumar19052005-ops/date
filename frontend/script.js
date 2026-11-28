@@ -24,6 +24,7 @@
   let noMoves = 0;
   let noDirectionIndex = 0;
   let advancing = false;
+  let pendingTransition = null;
   let toastTimer;
   let audioContext;
   let musicTimer;
@@ -74,7 +75,10 @@
   }
 
   function transitionTo(number, celebrate) {
-    if (advancing) return;
+    if (advancing) {
+      pendingTransition = { number, celebrate };
+      return;
+    }
     advancing = true;
     if (celebrate) {
       heartBurst();
@@ -85,7 +89,14 @@
     window.setTimeout(() => {
       setPage(number);
       wash.classList.remove("visible");
-      window.setTimeout(() => { advancing = false; }, 250);
+      window.setTimeout(() => {
+        advancing = false;
+        if (pendingTransition) {
+          const next = pendingTransition;
+          pendingTransition = null;
+          transitionTo(next.number, next.celebrate);
+        }
+      }, 250);
     }, celebrate ? 400 : 220);
   }
 
@@ -453,4 +464,5 @@
   document.addEventListener("visibilitychange", () => {
     if (!document.hidden) updateCountdown();
   });
+  if (state.confirmed) setPage(6);
 })();
