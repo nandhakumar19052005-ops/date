@@ -168,7 +168,6 @@
   function renderSummary() {
     const name = state.girlfriendName || "My favourite person";
     document.getElementById("summary-name").textContent = name;
-    document.getElementById("summary-email").textContent = state.girlfriendEmail || "Not provided";
     document.getElementById("summary-date").textContent = state.date ? formatDate(state.date) : "Choose a date";
     document.getElementById("summary-time").textContent = state.timeLabel || "Choose a time";
     document.getElementById("summary-food").textContent = state.food || "Choose a favourite";
@@ -186,8 +185,6 @@
       const deliveryMessages = [];
       if (channels.telegram === "sent") deliveryMessages.push("My Telegram notification was delivered.");
       else deliveryMessages.push("My Telegram notification could not be delivered.");
-      if (channels.email === "sent") deliveryMessages.push("Your date details were emailed to you.");
-      else if (channels.email === "failed") deliveryMessages.push("Your email could not be delivered.");
       const retryMessage = Object.values(channels).includes("failed")
         ? " Failed notifications can be retried from the admin dashboard."
         : "";
@@ -245,7 +242,6 @@
         headers: { "content-type": "application/json", "Idempotency-Key": createSubmissionId() },
         body: JSON.stringify({
           girlfriendName: state.girlfriendName || "My favourite person",
-          ...(state.girlfriendEmail ? { girlfriendEmail: state.girlfriendEmail } : {}),
           date: state.date,
           timezoneOffset: new Date().getTimezoneOffset(),
           timeOption: state.timeOption,
@@ -315,12 +311,10 @@
     state.girlfriendName = event.currentTarget.value.trim();
     saveSelection();
   });
-  const girlfriendEmailInput = document.getElementById("girlfriend-email");
-  girlfriendEmailInput.value = state.girlfriendEmail || "";
-  girlfriendEmailInput.addEventListener("input", (event) => {
-    state.girlfriendEmail = event.currentTarget.value.trim();
+  if (Object.prototype.hasOwnProperty.call(state, "girlfriendEmail")) {
+    delete state.girlfriendEmail;
     saveSelection();
-  });
+  }
   document.getElementById("yes-button").addEventListener("click", () => transitionTo(2, true));
 
   noButton.addEventListener("pointerenter", moveNoButton);
