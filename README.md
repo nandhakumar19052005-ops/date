@@ -1,13 +1,13 @@
 # A little date for us ♡
 
-A responsive date invitation with a private admin dashboard, a JSON-backed booking API, Telegram notifications for the host, and an optional confirmation email for the guest. For local development, Express serves both frontend and API. GitHub Pages hosts the public invitation; a separate HTTPS Node host is needed for server-saved bookings, admin access, and notifications.
+A responsive date invitation with a private admin dashboard, a JSON-backed booking API, Telegram notifications for the host, and an optional email channel for API-submitted guest addresses. For local development, Express serves both frontend and API. GitHub Pages hosts the public invitation; a separate HTTPS Node host is needed for server-saved bookings, admin access, and notifications.
 
 ## What is included
 
 - Playful invitation with a moving “NO” button, a personalized name, heart/confetti effects, and a CSS-drawn puppy.
-- Date/time and food selection saved in browser local storage.
+- Date/time, optional meet-up place, and food selection saved in browser local storage, with a date countdown.
 - Server-validated final confirmation, saved to `backend/data/bookings.json`.
-- The host's Telegram notification and the guest's optional confirmation email are sent only after the final confirmation. Each channel has its own delivery status; retries skip channels that already succeeded.
+- The host's Telegram notification and optional guest email are sent only after the final confirmation. The invitation page does not collect email addresses; email delivery is available for API bookings that include a recipient. Each channel has its own delivery status; retries skip channels that already succeeded.
 - The GitHub Pages build contains only the invitation frontend. Without a deployed Node backend, final confirmation is saved only in the visitor's browser and displays a thank-you page; no server booking or notification is sent.
 - Password-protected admin dashboard at `/admin`, with confirmation details, notification delivery status, retry, delete, and logout actions.
 - Short-lived, signed, HTTP-only admin cookie; login and confirmation rate limits; secure headers; and a same-origin guard on admin changes.
@@ -20,7 +20,7 @@ The puppy is an original inline SVG and the food/flower illustrations use emoji 
 - Node.js 20 or newer
 - npm
 - A Telegram bot and the host's Telegram chat ID
-- SMTP credentials for the email address that will send the guest confirmation email (optional until an email is entered)
+- SMTP credentials only if enabling guest email notifications for API-submitted bookings (optional)
 
 ## Run locally in VS Code
 
@@ -37,13 +37,13 @@ The puppy is an original inline SVG and the food/flower illustrations use emoji 
    if (!(Test-Path backend\.env)) { Copy-Item backend\.env.example backend\.env }
    ```
 
-4. Open `backend\.env` and set your admin credentials, Telegram bot credentials, and a random `SESSION_SECRET`. For guest emails, also set the SMTP credentials below. Generate a session secret with:
+4. Open `backend\.env` and set your admin credentials, Telegram bot credentials, and a random `SESSION_SECRET`. To enable guest emails for API-submitted bookings, also set the SMTP credentials below. Generate a session secret with:
 
    ```powershell
    node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
    ```
 
-5. Configure Telegram and, if you want guest confirmation emails, SMTP as described below. Then start the app:
+5. Configure Telegram and, if needed, SMTP as described below. Then start the app:
 
    ```powershell
    npm start
@@ -55,7 +55,7 @@ For development with automatic server restarts, use `npm run dev`. The `.env` fi
 
 ## Notifications
 
-The host receives date details through **Telegram only**. If the guest enters an email address, that address receives the confirmation email after the final confirmation button is pressed. Leaving the email field blank skips guest email; it does not change the host's Telegram notification.
+The host receives date details through **Telegram**. The invitation page does not ask the guest for an email address. The optional SMTP channel only sends an email when a booking submitted directly to the API includes a guest email; this does not change the host's Telegram notification.
 
 ### Telegram setup
 
@@ -69,7 +69,7 @@ The host receives date details through **Telegram only**. If the guest enters an
    TELEGRAM_CHAT_ID=your_numeric_chat_id
    ```
 
-### Guest email setup (optional)
+### Optional API guest email setup
 
 Set SMTP credentials for an email address you control in `backend\.env`:
 
@@ -84,7 +84,7 @@ EMAIL_FROM=Your Name <your-sender@gmail.com>
 
 For Gmail, use a Google **App Password** (with 2-Step Verification enabled), not your normal account password. Other email providers may require a different SMTP host, port, and TLS setting. Keep SMTP credentials private and restart the server after changing them.
 
-After **YES, CONFIRM OUR DATE**, the server tries both deliveries independently: Telegram to the configured host chat, and email to the guest only when she entered an address. A missing/failed email setup does not stop the booking or Telegram delivery. The admin dashboard shows per-channel results; retry only attempts failed channels, so a successful Telegram alert or email is not resent.
+After **YES, CONFIRM OUR DATE**, the server tries Telegram to the configured host chat. It sends a guest email only if an API booking included an email address. A missing/failed email setup does not stop the booking or Telegram delivery. The admin dashboard shows per-channel results; retry only attempts failed channels, so a successful Telegram alert or email is not resent.
 
 ## Admin and data
 

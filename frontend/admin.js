@@ -65,7 +65,7 @@
     time.className = "sub-cell";
     time.textContent = booking.timeLabel;
     dateCell.append(time);
-    row.append(dateCell, makeCell(booking.food));
+    row.append(dateCell, makeCell(booking.location || "To be decided"), makeCell(booking.food));
 
     const confirmationCell = document.createElement("td");
     appendBadge(confirmationCell, booking.status, "confirmed");

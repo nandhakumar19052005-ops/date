@@ -62,6 +62,9 @@ test("validates date, time, food, name, local timezone, and idempotency key", ()
   assert.match(validateBooking(validPayload({ girlfriendName: "Avery\nInjected" }), id), /name/i);
   assert.equal(validateBooking(validPayload({ girlfriendEmail: "avery@example.com" }), id), null);
   assert.match(validateBooking(validPayload({ girlfriendEmail: "not-an-email" }), id), /email/i);
+  assert.equal(validateBooking(validPayload({ location: "Starbucks by the park" }), id), null);
+  assert.match(validateBooking(validPayload({ location: "x".repeat(101) }), id), /meet-up place/i);
+  assert.match(validateBooking(validPayload({ location: "Cafe\nInjected" }), id), /meet-up place/i);
   assert.equal(validateBooking(validPayload({ food: "Starbucks" }), id), null);
   assert.match(validateBooking(validPayload({ food: "Ramen" }), id), /food/i);
   assert.match(validateBooking(validPayload({ timeOption: "Custom", customTime: "25:61" }), id), /custom time/i);
@@ -87,7 +90,7 @@ test("allows the configured GitHub Pages origin and rejects other browser origin
 
 test("saves a booking, reports actual Telegram failure, and deduplicates repeat submissions", async () => {
   const submissionId = crypto.randomUUID();
-  const payload = validPayload({ girlfriendEmail: "avery@example.com" });
+  const payload = validPayload({ girlfriendEmail: "avery@example.com", location: "Starbucks by the park" });
   const first = await fetch(`${baseUrl}/api/bookings`, {
     method: "POST",
     headers: { "content-type": "application/json", "Idempotency-Key": submissionId },
@@ -112,6 +115,7 @@ test("saves a booking, reports actual Telegram failure, and deduplicates repeat 
   assert.equal(stored.notification.attempts, 1);
   assert.equal(stored.girlfriendName, "Avery");
   assert.equal(stored.girlfriendEmail, "avery@example.com");
+  assert.equal(stored.location, "Starbucks by the park");
 });
 
 test("sends Telegram to the owner, emails the guest, and retries only failed channels", async () => {
@@ -130,6 +134,7 @@ test("sends Telegram to the owner, emails the guest, and retries only failed cha
   let telegramAttempts = 0;
   let emailAttempts = 0;
   let telegramChatId;
+  let telegramText;
   let emailRecipient;
   process.env.TELEGRAM_BOT_TOKEN = "test-token";
   process.env.TELEGRAM_CHAT_ID = "owner-chat-id";
@@ -141,7 +146,9 @@ test("sends Telegram to the owner, emails the guest, and retries only failed cha
   process.env.EMAIL_FROM = "Date host <sender@example.com>";
   global.fetch = async (url, options) => {
     telegramAttempts += 1;
-    telegramChatId = JSON.parse(options.body).chat_id;
+    const message = JSON.parse(options.body);
+    telegramChatId = message.chat_id;
+    telegramText = message.text;
     return { ok: true, json: async () => ({ ok: true }) };
   };
   nodemailer.createTransport = () => ({
@@ -157,6 +164,7 @@ test("sends Telegram to the owner, emails the guest, and retries only failed cha
       id: "notification-test",
       girlfriendName: "Avery",
       girlfriendEmail: "avery@example.com",
+      location: "Starbucks by the park",
       date: futureDate(),
       timeLabel: "Evening",
       food: "Sushi",
@@ -171,6 +179,7 @@ test("sends Telegram to the owner, emails the guest, and retries only failed cha
     assert.equal(first.telegram.status, "sent");
     assert.equal(first.email.status, "failed");
     assert.equal(telegramChatId, "owner-chat-id");
+    assert.match(telegramText, /Meet-up place: Starbucks by the park/);
     assert.equal(emailRecipient, "avery@example.com");
 
     const retry = await sendNotification({ ...booking, notification: { ...booking.notification, ...first } });

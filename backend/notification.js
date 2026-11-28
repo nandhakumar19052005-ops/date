@@ -12,6 +12,7 @@ function formatTelegramMessage(booking) {
     "",
     `📅 Date: ${booking.date}`,
     "",
+    ...(booking.location ? [`📍 Meet-up place: ${booking.location}`, ""] : []),
     `⏰ Time: ${booking.timeLabel}`,
     "",
     `🍕 Food Choice: ${booking.food}`,

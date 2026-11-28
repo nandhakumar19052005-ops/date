@@ -246,6 +246,7 @@ h1 em { color: var(--rose); font-weight: 500; }
 .planner-card, .food-card, .final-card { width: min(100%, 680px); margin: 0 auto; }
 .planner-card h1, .food-card h1 { font-size: clamp(2.25rem, 5vw, 3rem); }
 .date-field { width: min(100%, 390px); margin: 24px auto 0; text-align: left; }
+.location-field { margin-top: 15px; }
 .date-field label, .time-field legend { display: block; margin-bottom: 8px; color: #805c64; font-size: .76rem; font-weight: 600; }
 .date-field label i, .time-field legend i { margin-right: 5px; color: var(--rose); }
 .date-field input { min-height: 48px; }
@@ -304,6 +305,7 @@ h1 em { color: var(--rose); font-weight: 500; }
 .thank-you-details { width: min(100%, 350px); margin: 22px auto 0; padding: 12px 16px; border: 1px solid #f0e1e2; border-radius: 16px; background: rgba(255,250,249,.8); text-align: left; }
 .thank-you-details p { display: flex; align-items: center; gap: 10px; margin: 6px 0; color: #674b52; font-size: .8rem; }
 .thank-you-details strong { font-weight: 600; }
+.date-countdown { margin: 12px 0 0; color: var(--rose-dark); font-family: var(--serif); font-size: .9rem; font-weight: 600; text-align: center; }
 .final-art { display: flex; height: 72px; align-items: center; justify-content: center; gap: 16px; }
 .final-flower { font-size: 1.9rem; animation: flower-sway 3s ease-in-out infinite; }
 .final-flower:last-child { animation-delay: .5s; }

@@ -31,6 +31,10 @@ function validateBooking(body, submissionId) {
       return "Enter a valid email address or leave it blank.";
     }
   }
+  if (body.location !== undefined && body.location !== null
+    && (typeof body.location !== "string" || body.location.length > 100 || /[\r\n<>]/.test(body.location))) {
+    return "Enter a meet-up place up to 100 characters long.";
+  }
   if (!Number.isInteger(body.timezoneOffset) || body.timezoneOffset < -840 || body.timezoneOffset > 840) {
     return "A valid local time zone is required.";
   }
@@ -84,6 +88,7 @@ router.post("/bookings", async (req, res, next) => {
       submissionId,
       girlfriendName: req.body.girlfriendName.trim(),
       girlfriendEmail: typeof req.body.girlfriendEmail === "string" ? req.body.girlfriendEmail.trim() || null : null,
+      location: typeof req.body.location === "string" ? req.body.location.trim() || null : null,
       date: req.body.date,
       timeOption: req.body.timeOption,
       timeLabel: timeLabelFor(req.body),

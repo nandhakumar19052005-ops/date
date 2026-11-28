@@ -94,6 +94,10 @@
             <label for="date-input"><i class="bi bi-calendar-heart" aria-hidden="true"></i> Our date</label>
             <input id="date-input" type="date" required>
           </div>
+          <div class="date-field location-field">
+            <label for="location-input"><i class="bi bi-geo-alt" aria-hidden="true"></i> Where should we meet? (optional)</label>
+            <input id="location-input" type="text" maxlength="100" autocomplete="off" placeholder="A cafe, park, or somewhere special">
+          </div>
           <fieldset class="time-field">
             <legend><i class="bi bi-clock" aria-hidden="true"></i> What time of day?</legend>
             <div class="time-grid">
@@ -141,10 +145,12 @@
             <dl class="summary-list">
               <div><dt>Girlfriend</dt><dd id="summary-name">—</dd></div>
               <div><dt>Date</dt><dd id="summary-date">—</dd></div>
+              <div><dt>Meet-up place</dt><dd id="summary-location">To be decided</dd></div>
               <div><dt>Time</dt><dd id="summary-time">—</dd></div>
               <div><dt>Food</dt><dd id="summary-food">—</dd></div>
               <div><dt>Status</dt><dd id="summary-status" class="status-pending">Waiting for your confirmation</dd></div>
             </dl>
+            <p id="summary-countdown" class="date-countdown" aria-live="polite"></p>
           </div>
           <p id="confirmation-message" class="confirmation-message" role="status" aria-live="polite"></p>
           <button id="confirm-button" class="primary-button confirm-button" type="button">YES, CONFIRM OUR DATE <span aria-hidden="true">❤️</span></button>
@@ -162,9 +168,11 @@
           <p class="intro-copy">I can't wait for our little adventure together. See you soon, cutie! 🐶☕🌷</p>
           <div class="thank-you-details">
             <p><span>📅</span> <strong id="thank-you-date">Our special day</strong></p>
+            <p><span>📍</span> <strong id="thank-you-location">We'll decide together</strong></p>
             <p><span>🕰️</span> <strong id="thank-you-time">Whenever you're free</strong></p>
             <p><span>🍴</span> <strong id="thank-you-food">Something yummy</strong></p>
           </div>
+          <p id="thank-you-countdown" class="date-countdown" aria-live="polite"></p>
           <button id="thank-you-restart-button" class="restart-button" type="button"><i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i> Start our little adventure again</button>
         </div>
       </section>

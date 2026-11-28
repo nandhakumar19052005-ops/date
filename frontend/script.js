@@ -169,6 +169,7 @@
     const name = state.girlfriendName || "My favourite person";
     document.getElementById("summary-name").textContent = name;
     document.getElementById("summary-date").textContent = state.date ? formatDate(state.date) : "Choose a date";
+    document.getElementById("summary-location").textContent = state.location || "To be decided";
     document.getElementById("summary-time").textContent = state.timeLabel || "Choose a time";
     document.getElementById("summary-food").textContent = state.food || "Choose a favourite";
     document.getElementById("summary-status").textContent = state.confirmed ? "CONFIRMED ❤️" : "Waiting for your confirmation";
@@ -199,8 +200,26 @@
 
   function renderThankYou() {
     document.getElementById("thank-you-date").textContent = state.date ? formatDate(state.date) : "Our special day";
+    document.getElementById("thank-you-location").textContent = state.location || "We'll decide together";
     document.getElementById("thank-you-time").textContent = state.timeLabel || "Whenever you're free";
     document.getElementById("thank-you-food").textContent = state.food || "Something yummy";
+    updateCountdown();
+  }
+
+  function updateCountdown() {
+    let message = "Choose a date to start the countdown 💕";
+    if (state.date) {
+      const now = new Date();
+      const today = new Date(now.getTime() - now.getTimezoneOffset() * 60_000).toISOString().slice(0, 10);
+      const daysLeft = Math.round((Date.parse(`${state.date}T00:00:00Z`) - Date.parse(`${today}T00:00:00Z`)) / 86_400_000);
+      if (Number.isFinite(daysLeft)) {
+        message = daysLeft <= 0
+          ? "It's date day! 💕"
+          : `${daysLeft} ${daysLeft === 1 ? "day" : "days"} to our date! 💕`;
+      }
+    }
+    document.getElementById("summary-countdown").textContent = message;
+    document.getElementById("thank-you-countdown").textContent = message;
   }
 
   function createSubmissionId() {
@@ -242,6 +261,7 @@
         headers: { "content-type": "application/json", "Idempotency-Key": createSubmissionId() },
         body: JSON.stringify({
           girlfriendName: state.girlfriendName || "My favourite person",
+          ...(state.location ? { location: state.location } : {}),
           date: state.date,
           timezoneOffset: new Date().getTimezoneOffset(),
           timeOption: state.timeOption,
@@ -342,6 +362,12 @@
     saveSelection();
     document.getElementById("date-error").textContent = "";
   });
+  const locationInput = document.getElementById("location-input");
+  locationInput.value = state.location || "";
+  locationInput.addEventListener("input", () => {
+    state.location = locationInput.value.trim();
+    saveSelection();
+  });
   document.querySelectorAll(".time-option").forEach((button) => {
     button.setAttribute("aria-pressed", String(state.timeOption === button.dataset.time));
     button.addEventListener("click", () => {
@@ -422,5 +448,9 @@
       musicTimer = null;
       if (audioContext) audioContext.suspend();
     }
+  });
+  window.setInterval(updateCountdown, 60_000);
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden) updateCountdown();
   });
 })();
